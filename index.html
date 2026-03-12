@@ -9,11 +9,40 @@
   <body>
     <div class="app">
       <header class="app-header">
-        <h1>Giggle Garden</h1>
-        <p class="tagline">Tap a button, grow a new joke!</p>
+        <div class="header-main">
+          <div class="mascot" id="mascot">
+            <span class="mascot-emoji">🦄</span>
+          </div>
+          <div class="title-block">
+            <h1>Giggle Garden</h1>
+            <p class="tagline">Tap a button, grow a new joke!</p>
+          </div>
+          <button class="icon-button settings-button" id="settingsBtn" aria-label="Settings">
+            ⚙️
+          </button>
+        </div>
+
+        <div class="theme-row" aria-label="Choose a theme">
+          <button class="chip chip-theme chip-selected" data-theme="unicorn">Unicorn Dream</button>
+          <button class="chip chip-theme" data-theme="ocean">Ocean Sparkle</button>
+          <button class="chip chip-theme" data-theme="sunset">Sunset Glow</button>
+        </div>
       </header>
 
       <main class="card">
+        <div class="category-row" aria-label="Choose joke style">
+          <span class="category-label">Joke mood:</span>
+          <button class="chip chip-category chip-selected" data-category="silly">
+            Silly
+          </button>
+          <button class="chip chip-category" data-category="animals">
+            Animals
+          </button>
+          <button class="chip chip-category" data-category="school">
+            School
+          </button>
+        </div>
+
         <div class="joke-display">
           <div id="jokeSetup">Tap “New Joke” to start laughing!</div>
           <div id="jokeAnswer" class="answer hidden"></div>
@@ -31,13 +60,51 @@
         </div>
 
         <div class="meta">
-          <span id="jokeIndexLabel">Joke 0 of 0</span>
+          <span id="jokeIndexLabel">No joke yet</span>
+          <button class="link-button" id="favoritesBtn">⭐ Favorites</button>
         </div>
       </main>
 
       <footer class="app-footer">
-        <small>Made for kids around 10 – clean & friendly jokes only.</small>
+        <small>
+          Jokes are fetched live with kid-friendly filters. Grown-ups can tap
+          the gear to tweak settings.
+        </small>
       </footer>
+
+      <div class="overlay hidden" id="favoritesOverlay" aria-hidden="true">
+        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="favoritesTitle">
+          <div class="panel-header">
+            <h2 id="favoritesTitle">⭐ Favorite Jokes</h2>
+            <button class="icon-button" id="closeFavoritesBtn" aria-label="Close favorites">
+              ✕
+            </button>
+          </div>
+          <div class="panel-body" id="favoritesList">
+            <p class="panel-empty">You haven't starred any jokes yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="settingsOverlay" aria-hidden="true">
+        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+          <div class="panel-header">
+            <h2 id="settingsTitle">Settings</h2>
+            <button class="icon-button" id="closeSettingsBtn" aria-label="Close settings">
+              ✕
+            </button>
+          </div>
+          <div class="panel-body settings-body">
+            <label class="toggle-row">
+              <input type="checkbox" id="autoRevealToggle" />
+              <span>Auto-reveal answer after a few seconds</span>
+            </label>
+            <p class="settings-note">
+              We keep jokes as gentle as possible using JokeAPI's safe mode and extra filters.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script src="script.js"></script>
