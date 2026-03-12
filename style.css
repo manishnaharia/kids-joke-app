@@ -76,6 +76,20 @@ body {
   background: linear-gradient(145deg, #fff6ff, #f8f3ff);
 }
 
+.joke-display #jokeSetup {
+  margin-bottom: 8px;
+}
+
+.answer {
+  font-size: 1.02rem;
+  color: var(--secondary-dark);
+  font-weight: 600;
+}
+
+.answer.hidden {
+  display: none;
+}
+
 .actions {
   display: flex;
   gap: 10px;
@@ -94,6 +108,19 @@ body {
   gap: 6px;
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease,
     filter 0.1s ease;
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--secondary-dark);
+  border: 1px solid rgba(108, 92, 231, 0.2);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+  box-shadow: none;
 }
 
 .btn.primary {

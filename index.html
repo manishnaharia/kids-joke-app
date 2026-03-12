@@ -14,12 +14,16 @@
       </header>
 
       <main class="card">
-        <div class="joke-display" id="jokeText">
-          Tap “New Joke” to start laughing!
+        <div class="joke-display">
+          <div id="jokeSetup">Tap “New Joke” to start laughing!</div>
+          <div id="jokeAnswer" class="answer hidden"></div>
         </div>
 
         <div class="actions">
           <button id="newJokeBtn" class="btn primary">New Joke</button>
+          <button id="revealBtn" class="btn ghost" disabled>
+            Show Answer
+          </button>
           <button id="likeBtn" class="btn secondary">
             ❤️ Like
             <span class="like-count" id="likeCount">0</span>

@@ -1,11 +1,13 @@
-// Using JokeAPI with Safe Mode and blacklist flags for kid-friendly jokes
+// Using JokeAPI with Safe Mode and friendly categories for kid-style Q&A jokes
 // Docs: https://jokeapi.dev
 const API_URL =
-  "https://v2.jokeapi.dev/joke/Any?safe-mode&amount=10&blacklistFlags=nsfw,religious,political,racist,sexist,explicit";
+  "https://v2.jokeapi.dev/joke/Pun,Misc?type=twopart&safe-mode&amount=10&blacklistFlags=nsfw,religious,political,racist,sexist,explicit";
 const STORAGE_KEY = "giggle-garden-likes";
 
-const jokeTextEl = document.getElementById("jokeText");
+const jokeSetupEl = document.getElementById("jokeSetup");
+const jokeAnswerEl = document.getElementById("jokeAnswer");
 const newJokeBtn = document.getElementById("newJokeBtn");
+const revealBtn = document.getElementById("revealBtn");
 const likeBtn = document.getElementById("likeBtn");
 const likeCountEl = document.getElementById("likeCount");
 const jokeIndexLabel = document.getElementById("jokeIndexLabel");
@@ -34,7 +36,10 @@ function saveLikes() {
 
 async function fetchJokesFromApi() {
   isLoading = true;
-  jokeTextEl.textContent = "Growing new jokes from the internet...";
+  jokeSetupEl.textContent = "Growing new jokes from the internet...";
+  jokeAnswerEl.textContent = "";
+  jokeAnswerEl.classList.add("hidden");
+  revealBtn.disabled = true;
   jokeIndexLabel.textContent = "Loading jokes...";
 
   try {
@@ -55,17 +60,13 @@ async function fetchJokesFromApi() {
       .map((item, index) => {
         const id = item.id ?? `api-${index}`;
 
-        if (item.type === "single" && item.joke) {
-          return { id, text: item.joke };
-        }
-
         if (item.type === "twopart" && item.setup && item.delivery) {
-          return { id, text: `${item.setup} ${item.delivery}` };
+          return { id, setup: item.setup, answer: item.delivery };
         }
 
         return null;
       })
-      .filter((j) => j && j.text && typeof j.text === "string");
+      .filter((j) => j && j.setup && j.answer);
 
     if (!jokes.length) {
       throw new Error("No jokes received from API");
@@ -74,8 +75,11 @@ async function fetchJokesFromApi() {
     showJoke(0);
   } catch (err) {
     console.error(err);
-    jokeTextEl.textContent =
+    jokeSetupEl.textContent =
       "Hmm, I couldn't reach the joke garden right now. Please check your internet or API URL.";
+    jokeAnswerEl.textContent = "";
+    jokeAnswerEl.classList.add("hidden");
+    revealBtn.disabled = true;
     jokeIndexLabel.textContent = "No jokes loaded";
   } finally {
     isLoading = false;
@@ -94,7 +98,10 @@ function getRandomJokeIndex(excludeIndex) {
 function showJoke(index) {
   const joke = jokes[index];
   currentJokeIndex = index;
-  jokeTextEl.textContent = joke.text;
+  jokeSetupEl.textContent = joke.setup;
+  jokeAnswerEl.textContent = joke.answer;
+  jokeAnswerEl.classList.add("hidden");
+  revealBtn.disabled = false;
 
   const likesForJoke = likeMap[joke.id] || 0;
   likeCountEl.textContent = likesForJoke;
@@ -106,6 +113,12 @@ function handleNewJoke() {
   if (!jokes.length || isLoading) return;
   const nextIndex = getRandomJokeIndex(currentJokeIndex);
   showJoke(nextIndex);
+}
+
+function handleReveal() {
+  if (currentJokeIndex === -1) return;
+  jokeAnswerEl.classList.remove("hidden");
+  revealBtn.disabled = true;
 }
 
 function handleLike() {
@@ -121,6 +134,7 @@ function init() {
   fetchJokesFromApi();
 
   newJokeBtn.addEventListener("click", handleNewJoke);
+  revealBtn.addEventListener("click", handleReveal);
   likeBtn.addEventListener("click", handleLike);
 }
 
