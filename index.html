@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Giggle Garden – Kids Joke Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Giggle Garden</h1>
+        <p class="tagline">Tap a button, grow a new joke!</p>
+      </header>
+
+      <main class="card">
+        <div class="joke-display" id="jokeText">
+          Tap “New Joke” to start laughing!
+        </div>
+
+        <div class="actions">
+          <button id="newJokeBtn" class="btn primary">New Joke</button>
+          <button id="likeBtn" class="btn secondary">
+            ❤️ Like
+            <span class="like-count" id="likeCount">0</span>
+          </button>
+        </div>
+
+        <div class="meta">
+          <span id="jokeIndexLabel">Joke 0 of 0</span>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <small>Made for kids around 10 – clean & friendly jokes only.</small>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
